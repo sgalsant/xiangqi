@@ -42,8 +42,9 @@
       G.lado = { 0: lado(0), 8: lado(8) }; G.est = el("div", { class: "estado", role: "status" }); G.lista = el("div", { class: "jugadas" }); G.info = el("div", { class: "ayuda-ficha" }, App.tarjetaFicha(0));
       G.info.hidden = !Datos.aj.ayuda;
       G.bAyuda = el("button", { class: "btn peq", "aria-pressed": String(!!Datos.aj.ayuda), onclick: () => { Datos.ajustar({ ayuda: !Datos.aj.ayuda }); G.bAyuda.setAttribute("aria-pressed", String(Datos.aj.ayuda)); G.info.hidden = !Datos.aj.ayuda; } }, "Ayuda con las fichas");
+      G.barra = new Barra(zona); const bVal = G.barra.boton("valorarPartida", valorar);
       G.botones = el("div", { class: "botones" }); G.arriba = el("div", { class: "hueco" }); G.abajo = el("div", { class: "hueco" });
-      panel.append(G.arriba, G.est, G.info, G.lista, G.bAyuda, G.botones, G.abajo);
+      panel.append(G.arriba, G.est, G.info, G.lista, el("div", { class: "botones interruptores" }, G.bAyuda, bVal), G.botones, G.abajo);
       G.tab.poner(G.j.b); lados(); refrescar();
       if (p.tiempo) G.tic = setInterval(tictac, 200);
       if (p.jugadas.length || !p.tiempo) arrancarReloj();
@@ -64,11 +65,13 @@
     if (rep.veces === 2) t += rep.jaqueDe != null ? ` · Atención: otro jaque repitiendo y pierden las ${rep.jaqueDe ? "negras" : "rojas"}` : " · Posición repetida: a la tercera son tablas";
     decir(t, j.enJaque() ? "jaque" : "");
   }
+  /* Mientras piensa la máquina no se valora: los dos cálculos se estorbarían */
+  function valorar() { if (!G.pensando) G.barra.valorar({ jugadas: G.p.jugadas, final: G.p.final }); }
   function refrescar() {
     const { j, p } = G, u = j.historial[j.historial.length - 1];
     G.tab.marcar({ ultima: u ? [u.de, u.a] : null, jaque: j.enJaque() ? j.general(j.turno) : null });
     for (const l of [0, 8]) { G.lado[l].classList.toggle("activo", !p.final && j.turno === l); G.lado[l].querySelector(".comidas").innerHTML = j.historial.filter(x => x.captura && (x.ficha & 8) === l).map(x => Fichas.imagen(x.captura, Datos.aj)).join(""); }
-    App.listaJugadas(G.lista, N.INICIAL, p.jugadas, p.jugadas.length, null); relojes(); estado();
+    App.listaJugadas(G.lista, N.INICIAL, p.jugadas, p.jugadas.length, null); relojes(); estado(); if (!G.maq || G.p.final || j.turno === p.lado) valorar();
     const b = (t, f, c = "", dis) => el("button", { class: "btn peq " + c, onclick: f, disabled: dis }, t);
     G.botones.replaceChildren(...(p.final
       ? [b("Repasar", () => App.ir("visor", { titulo: "Repaso", jugadas: p.jugadas, final: p.final }), "prim"), b("Otra partida", () => App.ir(G.maq ? "maquina" : "nueva"))]

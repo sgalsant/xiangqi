@@ -6,17 +6,18 @@ Aplicación web para aprender y jugar al ajedrez chino. HTML, CSS y JavaScript, 
 
 - **Aprende las fichas:** guía de los 14 caracteres (tradicionales y simplificados) y entrenador.
 - **Siete juegos de fichas:** dibujo y carácter, progresivo, solo dibujo, carácter con guía de movimiento, letras, tradicional y simplificado; en madera o a color pleno.
-- **Tutorial** (12 lecciones), **quiz** (33 preguntas) y «Vengo del ajedrez».
+- **Tutorial** (13 lecciones), **quiz** (38 preguntas) y «Vengo del ajedrez».
 - **480 problemas** de mate en 1 a 4 y **40 partidas históricas**.
 - **Partida para dos** con reloj y **contra la máquina** en cinco niveles, con pistas y explicación de las jugadas no permitidas.
 - **Consulta de fichas y reglas** desde cualquier tablero, también en plena partida (botón «Reglas»). El reloj sigue corriendo.
+- **Barra de valoración** en soldados: activada en el repaso y la explicación; en las partidas se activa con «Valoración» y se recuerda.
 - **Explicación:** colocar fichas, flechas, marcas, pasos y mejor jugada.
 
 ## Motores
 
 | Motor | Cuándo se usa | Licencia |
 |---|---|---|
-| Fairy-Stockfish (`fairy-stockfish-nnue.wasm`) | Nivel Experto, pistas y «Mejor jugada», si está instalado y el servidor envía COOP y COEP | GPL-3.0 |
+| Fairy-Stockfish (`fairy-stockfish-nnue.wasm`) | Nivel Experto, barra de valoración, pistas y «Mejor jugada», si está instalado y el servidor envía COOP y COEP | GPL-3.0 |
 | Motor propio (`js/motor.js`) | Niveles 1 a 4, problemas, y todo lo demás cuando el otro no puede arrancar | Propio |
 
 Fairy-Stockfish no está en el repositorio: es una dependencia de npm que `npm run build` copia en `app/js/motor/`. Sin él (al abrir `app/index.html` como archivo, o en un servidor sin cabeceras), se usa el motor propio.

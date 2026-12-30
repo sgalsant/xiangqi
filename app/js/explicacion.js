@@ -7,11 +7,12 @@
       const p0 = fen || N.INICIAL; X = { g: guardada, pasos: guardada ? JSON.parse(JSON.stringify(guardada.pasos)) : [{ fen: p0, flechas: [], senales: [] }], k: 0, modo: "mover", mano: 0, color: "verde", ini: null, reglas: true };
       X.tab = new Tablero(zona, { ...App.aspectoTablero, puedeMover: () => X.modo === "mover", destinos: i => [...Array(90).keys()].filter(a => a !== i && (X.reglas ? N.destinosBrutos(X.b, i).includes(a) && legal(i, a) : true)), verBloqueos: () => true, alMover: (de, a) => { const b = X.b.slice(), f = b[de]; b[a] = f; b[de] = 0; nuevo(b, f & 8 ? 0 : 8, { de, a }); sonar("mover"); }, alTocar: tocar,
         alNoPermitido: (de, a) => { if (X.modo === "mover" && a != null && X.b[de]) { const j = new N.Juego(N.escribirFen(X.b, X.b[de] & 8)); X.est.textContent = motivo(j, de, a); } } });
+      X.barra = new Barra(zona); const bVal = X.barra.boton("valorarRepaso", () => valorar());
       X.est = el("div", { class: "estado", role: "status" }); X.pal = el("div", { class: "paleta" }); X.col = el("div", {});
       X.modos = el("div", { class: "chips" }); X.cuenta = el("span", { class: "cuenta" });
       const b = (t, f, c = "", n) => el("button", { class: "btn peq " + c, "aria-label": n, onclick: f }, t);
       panel.append(X.modos, X.pal, X.est, el("div", { class: "botones nav" }, b("◀", () => ver(X.k - 1), "", "Paso anterior"), X.cuenta, b("▶", () => ver(X.k + 1), "", "Paso siguiente")),
-        el("div", { class: "botones" }, b("Mejor jugada", mejor), X.bReglas = b("", () => { X.reglas = !X.reglas; pintar(); }), b("Tablero vacío", () => nuevo(new Int8Array(90), 0)), b("Posición inicial", () => nuevo(N.leerFen(N.INICIAL).b, 0)), b("Guardar", guardar, "prim")));
+        el("div", { class: "botones" }, b("Mejor jugada", mejor), bVal, X.bReglas = b("", () => { X.reglas = !X.reglas; pintar(); }), b("Tablero vacío", () => nuevo(new Int8Array(90), 0)), b("Posición inicial", () => nuevo(N.leerFen(N.INICIAL).b, 0)), b("Guardar", guardar, "prim")));
       ver(0);
     },
     redibujar() { X.tab.redibujar(); pintar(); }, desmontar() { X = null; }
@@ -44,7 +45,9 @@
     const de = X.ini; X.ini = null; const l = de === i ? p.senales : p.flechas, k = l.findIndex(x => (de === i ? x.i === i : x.de === de && x.a === i));
     if (k >= 0) l.splice(k, 1); else l.push(de === i ? { i, color: X.color } : { de, a: i, color: X.color }); X.est.textContent = ""; X.tab.setFlechas(aFl(p.flechas), p.senales); return true;
   }
+  const valorar = () => X.barra.valorar({ fen: X.pasos[X.k].fen });
   function pintar() {
+    valorar();
     X.modos.replaceChildren(...[["mover", "Mover"], ["poner", "Poner y quitar"], ["flecha", "Flechas"]].map(([m, t]) => el("button", { class: "chip", "aria-pressed": String(X.modo === m), onclick: () => { X.modo = m; X.ini = null; X.tab.seleccionar(null); pintar(); } }, t)));
     X.pal.replaceChildren(...(X.modo === "poner" ? [el("button", { class: "goma", "aria-pressed": String(!X.mano), onclick: () => { X.mano = 0; pintar(); } }, "Quitar"), ...[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15].map(p => el("button", { "aria-pressed": String(X.mano === p), onclick: () => { X.mano = p; pintar(); }, html: Fichas.imagen(p, Datos.aj) }))]
       : X.modo === "flecha" ? [["verde", "Verde"], ["rojo", "Rojo"], ["azul", "Azul"], ["amarillo", "Amarillo"]].map(([c, t]) => el("button", { class: "goma " + c, "aria-pressed": String(X.color === c), onclick: () => { X.color = c; pintar(); } }, t)) : [el("p", { class: "nota" }, "Mueve fichas de cualquier bando. Cada cambio es un paso que luego puedes repasar.")]));

@@ -29,7 +29,8 @@
     return el("article", {}, el("div", { class: "dibujo-mov", html: dibujo(t) }), el("div", {},
       el("div", { class: "cab" }, el("span", { class: "dos-fichas", html: Fichas.imagen(t, Datos.aj) + Fichas.imagen(t + 8, Datos.aj) }), el("div", {}, el("h3", {}, x.nombre), el("small", {}, `${Fichas.caracter(t)} ${Fichas.caracter(t + 8)} · letra ${x.letra} · valor ${x.valor}`))),
       el("p", {}, el("b", {}, x.mueve), " " + x.ojo), PIE[t] && el("p", { class: "nota" }, "En el dibujo: " + PIE[t][0].toLowerCase() + PIE[t].slice(1)))); }));
-  const REGLAS = [["Cómo se gana", ["Con jaque mate: el general está en jaque y no puede escapar.", "Dejando al rival sin jugadas legales, aunque no esté en jaque."]],
+  const REGLAS = [["Cuánto vale cada ficha", ["Carro 9 · cañón 4,5 · caballo 4 · elefante 2 · consejero 2 · soldado 1, o 2 si ha cruzado el río.", "Antes de capturar una ficha defendida, resta: lo que ganas menos lo que te van a comer."]],
+    ["Cómo se gana", ["Con jaque mate: el general está en jaque y no puede escapar.", "Dejando al rival sin jugadas legales, aunque no esté en jaque."]],
     ["Qué no se puede hacer", ["Dejar o poner a tu general en jaque.", "Dejar a los dos generales cara a cara en una columna sin nada en medio.", "Dar jaque sin parar repitiendo la posición: a la tercera vez, pierde quien lo da."]],
     ["Cuándo son tablas", ["Si la posición se repite tres veces sin jaque perpetuo.", "Si pasan 30 jugadas por bando sin capturas.", "Si nadie conserva fichas que puedan cruzar el río.", "Si las dos personas se ponen de acuerdo."]],
     ["Cómo salir de un jaque", ["Mover el general.", "Capturar la ficha que da jaque.", "Taparlo con otra ficha. Contra un cañón también sirve quitar la ficha que usa para saltar; contra un caballo, bloquearle la pata."]]];

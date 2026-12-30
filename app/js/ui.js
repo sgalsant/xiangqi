@@ -51,7 +51,7 @@
   window.UI = { esc, el, modal, confirmar, aviso, opciones, barajar, plural, fecha, reloj, copiar };
 
   /* ---------- Datos: todo en este navegador ---------- */
-  const CLAVE = "xiangqi-datos", INI = { juego: "doble", estilo: "madera", ayuda: true, sonido: true, notacion: "wxf", animacion: true, enfrentadas: false };
+  const CLAVE = "xiangqi-datos", INI = { juego: "doble", estilo: "madera", ayuda: true, sonido: true, notacion: "wxf", animacion: true, enfrentadas: false, valorarPartida: false, valorarRepaso: true };
   let d = {};
   try { d = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) {}
   const completar = x => ({ partidas: [], explicaciones: [], lecciones: [], quiz: {}, problemas: {}, dominio: {}, ...x, ajustes: { ...INI, ...(x.ajustes || {}) } });

@@ -42,7 +42,7 @@
       if (!p) return el("p", { class: "nota" }, "Toca una ficha para ver su nombre y cómo se mueve.");
       const x = Fichas.info(p), n = p >> 3;
       return el("div", { class: "ficha-info" }, el("div", { html: Fichas.imagen(p, { juego: "guia", estilo: Datos.aj.estilo }) }),
-        el("div", {}, el("b", {}, x.nombre), el("span", { class: "pinyin" }, ` ${Fichas.caracter(p)} · ${x.pinyin[n]}`), el("p", {}, x.mueve + " " + (p & 7 ? x.ojo : ""))));
+        el("div", {}, el("b", {}, x.nombre), el("span", { class: "pinyin" }, ` ${Fichas.caracter(p)} · ${x.pinyin[n]}`), el("p", {}, x.mueve + " " + x.ojo), (p & 7) > 1 ? el("small", { class: "nota" }, `Valor: ${x.valor}`) : null));
     },
     /* Ventana para elegir fichas, color y notación */
     async aspecto() {

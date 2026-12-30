@@ -6,20 +6,22 @@
     montar(raiz, p) {
       const { zona, panel } = App.conTablero(raiz, p.titulo, { volver: p.volver || "guardadas", clase: "leccion visor", acciones: [App.botonAspecto(), el("button", { class: "btn peq", onclick: () => V.tab.girar() }, "Girar")] });
       const j = new N.Juego(), pos = [{ b: j.b.slice(), jaque: null }]; for (const u of p.jugadas) { const m = j.mover(N.punto(u.slice(0, 2)), N.punto(u.slice(2))); pos.push({ b: j.b.slice(), m, jaque: m.jaque ? j.general(j.turno) : null }); }
-      V = { p, pos, k: 0, final: p.final || j.final() }; V.tab = new Tablero(zona, App.aspectoTablero);
+      V = { p, pos, k: 0, final: p.final || j.final() }; V.tab = new Tablero(zona, App.aspectoTablero); V.barra = new Barra(zona);
+      const bVal = V.barra.boton("valorarRepaso", () => valorar());
       V.est = el("div", { class: "estado", role: "status" }); V.lista = el("div", { class: "jugadas" });
       const b = (t, n, f) => el("button", { class: "btn", "aria-label": n, onclick: () => { parar(); f(); } }, t);
       V.bAuto = el("button", { class: "btn prim", onclick: auto }, "Reproducir"); V.bAn = el("button", { class: "btn", "aria-pressed": "false", onclick: () => { V.an = !V.an; V.bAn.setAttribute("aria-pressed", String(V.an)); analizar(); } }, "Mejor jugada");
       panel.append(p.sub ? el("p", { class: "leccion-texto" }, p.sub) : "", V.est, el("div", { class: "botones nav" }, b("|◀", "Al principio", () => ir(0)), b("◀", "Atrás", () => ir(V.k - 1)), b("▶", "Adelante", () => ir(V.k + 1)), b("▶|", "Al final", () => ir(pos.length - 1))),
-        el("div", { class: "botones" }, V.bAuto, V.bAn), V.lista, el("div", { class: "botones" }, el("button", { class: "btn peq", onclick: () => App.ir("explicacion", { fen: N.escribirFen(V.pos[V.k].b, V.k % 2 ? 8 : 0) }) }, "Explicar desde aquí"), el("button", { class: "btn peq", onclick: copiar }, "Copiar jugadas")));
+        el("div", { class: "botones" }, V.bAuto, V.bAn, bVal), V.lista, el("div", { class: "botones" }, el("button", { class: "btn peq", onclick: () => App.ir("explicacion", { fen: N.escribirFen(V.pos[V.k].b, V.k % 2 ? 8 : 0) }) }, "Explicar desde aquí"), el("button", { class: "btn peq", onclick: copiar }, "Copiar jugadas")));
       ir(p.k || 0);
     },
     redibujar() { V.tab.redibujar(); ir(V.k); }, desmontar() { parar(); V = null; }
   };
+  const valorar = () => V.barra.valorar({ jugadas: V.p.jugadas.slice(0, V.k), final: V.k === V.pos.length - 1 ? V.final : null });
   function ir(k) {
     k = Math.max(0, Math.min(V.pos.length - 1, k)); const x = V.pos[k], uno = k === V.k + 1; V.k = k; V.tab.setFlechas(); V.tab.poner(x.b, uno && x.m ? { de: x.m.de, a: x.m.a } : {}); V.tab.marcar({ ultima: x.m ? [x.m.de, x.m.a] : null, jaque: x.jaque });
     if (uno && x.m) sonar(x.m.jaque ? "jaque" : x.m.captura ? "captura" : "mover"); App.listaJugadas(V.lista, N.INICIAL, V.p.jugadas, k, i => { parar(); ir(i); });
-    V.est.className = "estado"; V.est.textContent = k === V.pos.length - 1 ? App.textoFinal(V.final) : k ? `Jugada ${k} de ${V.pos.length - 1}` : "Posición inicial"; if (V.an) analizar();
+    V.est.className = "estado"; V.est.textContent = k === V.pos.length - 1 ? App.textoFinal(V.final) : k ? `Jugada ${k} de ${V.pos.length - 1}` : "Posición inicial"; if (V.an) analizar(); valorar();
   }
   const parar = () => { if (V && V.auto) { clearInterval(V.auto); V.auto = null; V.bAuto.textContent = "Reproducir"; } };
   function auto() { if (V.auto) return parar(); if (V.k === V.pos.length - 1) ir(0); V.bAuto.textContent = "Parar"; V.auto = setInterval(() => { if (V.k >= V.pos.length - 1) return parar(); ir(V.k + 1); }, 1400); }
