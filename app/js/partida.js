@@ -16,7 +16,7 @@
       const c = App.pantalla(raiz, "Partida para dos", { acciones: [App.botonAspecto()] }), RIT = [[0, 0, "Sin reloj"], [5, 0, "5 min"], [5, 3, "5 + 3"], [10, 0, "10 min"], [10, 5, "10 + 5"], [15, 10, "15 + 10"], [30, 0, "30 min"]];
       c.append(el("p", { class: "intro" }, "Elige el tiempo y empieza. El segundo número son los segundos que se suman en cada jugada."),
         el("div", { class: "ritmos" }, RIT.map(([min, inc, t]) => el("button", { class: "ritmo", onclick: () => App.ir("partida", { p: { id: id(), tipo: "dos", jugadas: [], tiempo: min ? [min * 6e4, min * 6e4] : null, inc: inc * 1000, inicio: new Date().toISOString() } }) }, t))),
-        el("p", { class: "nota" }, "¿Os sentáis cara a cara con la pantalla tumbada? En «Fichas» puedes girar las negras hacia su lado."));
+        el("p", { class: "nota" }, "¿Os sentáis cara a cara con la pantalla tumbada? En «Aspecto» puedes girar las negras hacia su lado."));
     }
   };
   App.pantallas.maquina = {

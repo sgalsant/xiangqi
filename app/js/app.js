@@ -12,13 +12,13 @@
     /* Barra con título y botón de volver, y debajo el contenido */
     pantalla(raiz, titulo, { volver = "inicio", acciones = [], clase = "" } = {}) {
       const cuerpo = el("main", { class: "contenido " + clase });
-      raiz.append(el("header", { class: "barra" }, volver ? el("button", { class: "btn peq", onclick: () => (typeof volver === "function" ? volver() : App.ir(volver)) }, "← Volver") : null,
+      raiz.append(el("header", { class: "barra" }, volver ? el("button", { class: "btn peq", "aria-label": "Volver", onclick: () => (typeof volver === "function" ? volver() : App.ir(volver)) }, "←", el("span", { class: "largo" }, " Volver")) : null,
         el("h1", {}, titulo), el("div", { class: "acciones" }, acciones)), cuerpo);
       return cuerpo;
     },
     /* Pantalla con el tablero a un lado y un panel al otro */
     conTablero(raiz, titulo, op = {}) {
-      const c = App.pantalla(raiz, titulo, { ...op, clase: "juego " + (op.clase || "") });
+      const c = App.pantalla(raiz, titulo, { ...op, acciones: [op.sinConsulta ? null : App.botonConsulta(), ...(op.acciones || [])], clase: "juego " + (op.clase || "") });
       const zona = el("div", { class: "zona" }), panel = el("div", { class: "panel" }); c.append(zona, panel);
       return { zona, panel, cuerpo: c };
     },
@@ -61,7 +61,7 @@
         el("h3", {}, "Sonido"), UI.opciones(si, a.sonido, v => { Datos.ajustar({ sonido: v }); sonar("mover"); }, "Sonido")) });
       if (App.actual.redibujar) App.actual.redibujar();
     },
-    botonAspecto: () => el("button", { class: "btn peq", onclick: () => App.aspecto() }, "Fichas"),
+    botonAspecto: () => el("button", { class: "btn peq", onclick: () => App.aspecto() }, "Aspecto"),
     aspectoTablero: { enfrentadas: () => Datos.aj.enfrentadas },
     pausa: () => Datos.d.partidas.filter(p => !p.final)
   };

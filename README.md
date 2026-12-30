@@ -9,6 +9,7 @@ Aplicación web para aprender y jugar al ajedrez chino. HTML, CSS y JavaScript, 
 - **Tutorial** (12 lecciones), **quiz** (33 preguntas) y «Vengo del ajedrez».
 - **480 problemas** de mate en 1 a 4 y **40 partidas históricas**.
 - **Partida para dos** con reloj y **contra la máquina** en cinco niveles, con pistas y explicación de las jugadas no permitidas.
+- **Consulta de fichas y reglas** desde cualquier tablero, también en plena partida (botón «Reglas»). El reloj sigue corriendo.
 - **Explicación:** colocar fichas, flechas, marcas, pasos y mejor jugada.
 
 ## Motores

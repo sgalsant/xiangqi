@@ -156,7 +156,7 @@
   };
   App.pantallas.preguntas = {
     montar(raiz, { tema }) {
-      const lista = tema === "general" ? barajar(PREGUNTAS).slice(0, 10) : barajar(PREGUNTAS.filter(p => p.l === tema)), { zona, panel } = App.conTablero(raiz, "Quiz", { volver: "quiz", clase: "leccion", acciones: [App.botonAspecto()] });
+      const lista = tema === "general" ? barajar(PREGUNTAS).slice(0, 10) : barajar(PREGUNTAS.filter(p => p.l === tema)), { zona, panel } = App.conTablero(raiz, "Quiz", { volver: "quiz", sinConsulta: true, clase: "leccion", acciones: [App.botonAspecto()] });
       let n = 0, bien = 0, abierta = false; const texto = el("p", { class: "leccion-texto" }), ops = el("div", { class: "opciones" }), resp = el("div", { class: "estado", role: "status" }), cuenta = el("p", { class: "cuenta" });
       const tab = this.tab = new Tablero(zona, { alTocar: i => { const p = lista[n]; if (abierta && p.toca) contestar(p.toca.includes(N.nombre(i)), i); return true; } });
       const bS = el("button", { class: "btn prim", onclick: () => { n++; n < lista.length ? poner() : fin(); } }, "Siguiente"); panel.append(cuenta, texto, ops, resp, el("div", { class: "botones" }, bS));
