@@ -1,0 +1,12 @@
+{
+  "name": "xiangqi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ajedrez chino: aplicación web para aprender y jugar",
+  "scripts": {
+    "build": "node herramientas/probar-reglas.js && node herramientas/copiar-motor.mjs && node herramientas/generar-sw.mjs"
+  },
+  "dependencies": {
+    "fairy-stockfish-nnue.wasm": "1.1.12"
+  }
+}

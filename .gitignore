@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.env
+.dev.vars
+# Los genera «npm run build»
+app/js/motor/
+app/sw.js

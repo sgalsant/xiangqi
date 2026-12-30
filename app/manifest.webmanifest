@@ -1,0 +1,2 @@
+{ "id": "./index.html", "name": "Ajedrez chino", "short_name": "Xiangqi", "description": "Aprende y juega al ajedrez chino (xiangqi).", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#2c0c0e", "theme_color": "#1d0708", "lang": "es",
+  "icons": [ { "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }, { "src": "img/icono.svg", "sizes": "any", "type": "image/svg+xml" } ] }
